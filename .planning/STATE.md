@@ -3,15 +3,15 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-stopped_at: Completed 02-01 — Phase 2 complete
-last_updated: "2026-04-20T07:00:00Z"
-last_activity: 2026-04-20 — Completed Plan 02-01 (batch tracking tool)
+stopped_at: Completed 03-01-PLAN.md — npm packaging and Smithery config complete
+last_updated: "2026-04-20T17:45:35.182Z"
+last_activity: 2026-04-20 -- Phase --phase execution started
 progress:
   total_phases: 3
   completed_phases: 2
-  total_plans: 5
-  completed_plans: 5
-  percent: 100
+  total_plans: 7
+  completed_plans: 6
+  percent: 86
 ---
 
 # Project State
@@ -21,16 +21,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-04-19)
 
 **Core value:** AI assistants can answer "where is my package?" instantly using Intelcom tracking numbers
-**Current focus:** Phase 2 — Batch Tracking
+**Current focus:** Phase --phase — 03
 
 ## Current Position
 
-Phase: 2 of 3 (Batch Tracking) -- COMPLETE
-Plan: 1 of 1 in current phase (complete)
-Status: Phase 2 Complete
-Last activity: 2026-04-20 — Completed Plan 02-01 (batch tracking tool)
+Phase: --phase (03) — EXECUTING
+Plan: 1 of --name
+Status: Executing Phase --phase
+Last activity: 2026-04-20 -- Phase --phase execution started
 
-Progress: [██████████] 100%
+Progress: [█████████░] 86%
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Progress: [██████████] 100%
 - Trend: stable
 
 *Updated after each plan completion*
+| Phase 03-smithery-publishing P01 | 5 min | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -70,6 +71,8 @@ Recent decisions affecting current work:
 - tsconfig.json needs explicit "types": ["node"] for process global access
 - Batch tracking uses Promise.allSettled for concurrent fetching with per-package error isolation
 - isError only set when ALL packages fail (partial success returns normally)
+- Shebang in src/index.ts passes through tsc NodeNext compilation unchanged — no postbuild patch needed
+- smithery.yaml not in npm files array — Smithery CLI reads it from filesystem during publish, not from tarball
 
 ### Pending Todos
 
@@ -88,6 +91,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-20
-Stopped at: Completed 02-01-PLAN.md — Phase 2 complete
+Last session: 2026-04-20T17:45:35.176Z
+Stopped at: Completed 03-01-PLAN.md — npm packaging and Smithery config complete
 Resume file: None
+
+**Planned Phase:** 03 (smithery-publishing) — 2 plans — 2026-04-20T17:42:17.136Z

@@ -35,8 +35,10 @@
 
 ### Publishing
 
-- [ ] **PUB-01**: Server is packaged with valid `smithery.yaml`
-- [ ] **PUB-02**: README with usage examples and Claude Desktop integration instructions
+- [x] **PUB-01
+**: Server is packaged with valid `smithery.yaml`
+- [x] **PUB-02
+**: README with usage examples and Claude Desktop integration instructions
 - [ ] **PUB-03**: Published to smithery.ai as a public server
 
 ## v2 Requirements
