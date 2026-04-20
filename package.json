@@ -1,6 +1,6 @@
 {
   "name": "intelcom-mcp-server",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP server for Intelcom package tracking — track parcels by tracking number directly from Claude",
   "license": "MIT",
   "keywords": [
