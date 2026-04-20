@@ -13,7 +13,7 @@ Three phases take this project from empty repo to a live MCP server on Smithery.
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Scaffold, API client, core tracking tools with full error handling and bilingual output
-- [ ] **Phase 2: Batch Tracking** - Batch tracking tool with concurrent execution and per-item partial failure handling
+- [x] **Phase 2: Batch Tracking** - Batch tracking tool with concurrent execution and per-item partial failure handling
 - [ ] **Phase 3: Smithery Publishing** - Package server for Smithery registry and publish as a public MCP server
 
 ## Phase Details
@@ -44,7 +44,7 @@ Plans:
   2. If one package lookup fails, the other results are still returned — partial failure does not abort the entire batch
 **Plans:** 1 plan
 Plans:
-- [ ] 02-01-PLAN.md — Batch tracking tool with concurrent fetch and partial failure handling
+- [x] 02-01-PLAN.md — Batch tracking tool with concurrent fetch and partial failure handling
 
 ### Phase 3: Smithery Publishing
 **Goal**: The MCP server is live on the Smithery registry and any Claude Desktop user can install and use it with no configuration
@@ -64,5 +64,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-04-20 |
-| 2. Batch Tracking | 0/1 | Not started | - |
+| 2. Batch Tracking | 1/1 | Complete | 2026-04-20 |
 | 3. Smithery Publishing | 0/? | Not started | - |

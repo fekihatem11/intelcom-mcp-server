@@ -9,7 +9,7 @@
 
 - [x] **TRACK-01**: User can get current package status by tracking ID (status label, ETA, driver name, location, delivery flags)
 - [x] **TRACK-02**: User can get full tracking history for a package (chronological event list with timestamps, locations, status labels)
-- [ ] **TRACK-03**: User can track multiple packages in a single call (batch tracking with concurrent execution)
+- [x] **TRACK-03**: User can track multiple packages in a single call (batch tracking with concurrent execution)
 - [x] **TRACK-04**: User can choose English or French for tool output
 - [x] **TRACK-05**: Tracking ID is validated before hitting the API (format check, clear error for invalid IDs)
 
@@ -63,7 +63,7 @@
 |-------------|-------|--------|
 | TRACK-01 | Phase 1 | Complete |
 | TRACK-02 | Phase 1 | Complete |
-| TRACK-03 | Phase 2 | Pending |
+| TRACK-03 | Phase 2 | Complete |
 | TRACK-04 | Phase 1 | Complete |
 | TRACK-05 | Phase 1 | Complete |
 | RESP-01 | Phase 1 | Complete |
