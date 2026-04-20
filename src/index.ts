@@ -1,10 +1,9 @@
+#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { fetchTracking } from "./api.js";
 import { formatStatus, formatHistory } from "./formatter.js";
-import { validateTrackingId } from "./validators.js";
-
 const server = new McpServer({
   name: "intelcom-tracking",
   version: "1.0.0",
@@ -26,19 +25,6 @@ server.registerTool(
     },
   },
   async ({ tracking_id, lang }) => {
-    const validation = validateTrackingId(tracking_id);
-    if (!validation.valid) {
-      return {
-        content: [
-          {
-            type: "text" as const,
-            text: `Invalid tracking ID "${tracking_id}": ${validation.error}`,
-          },
-        ],
-        isError: true,
-      };
-    }
-
     try {
       const response = await fetchTracking(tracking_id.trim().toUpperCase());
 
@@ -94,19 +80,6 @@ server.registerTool(
     },
   },
   async ({ tracking_id, lang }) => {
-    const validation = validateTrackingId(tracking_id);
-    if (!validation.valid) {
-      return {
-        content: [
-          {
-            type: "text" as const,
-            text: `Invalid tracking ID "${tracking_id}": ${validation.error}`,
-          },
-        ],
-        isError: true,
-      };
-    }
-
     try {
       const response = await fetchTracking(tracking_id.trim().toUpperCase());
 
@@ -168,29 +141,10 @@ server.registerTool(
   async ({ tracking_ids, lang }) => {
     try {
       const sections: string[] = [];
-      const validIds: string[] = [];
-
-      // Validate all IDs first
-      for (const id of tracking_ids) {
-        const validation = validateTrackingId(id);
-        if (!validation.valid) {
-          sections.push(`--- ${id} ---\nInvalid tracking ID: ${validation.error}`);
-        } else {
-          validIds.push(id);
-        }
-      }
-
-      // If zero valid IDs remain, return early with all error sections
-      if (validIds.length === 0) {
-        return {
-          content: [{ type: "text" as const, text: sections.join("\n\n") }],
-          isError: true,
-        };
-      }
 
       // Fetch concurrently
       const results = await Promise.allSettled(
-        validIds.map((id) => fetchTracking(id.trim().toUpperCase()))
+        tracking_ids.map((id) => fetchTracking(id.trim().toUpperCase()))
       );
 
       // Process results
@@ -201,21 +155,21 @@ server.registerTool(
             result.reason instanceof Error
               ? result.reason.message
               : String(result.reason);
-          sections.push(`--- ${validIds[i]} ---\n${message}`);
+          sections.push(`--- ${tracking_ids[i]} ---\n${message}`);
         } else {
           const response = result.value;
           if (!response.success || response.data.code === "not_found") {
             sections.push(
-              `--- ${validIds[i]} ---\nPackage not found. Please verify the tracking number.`
+              `--- ${tracking_ids[i]} ---\nPackage not found. Please verify the tracking number.`
             );
           } else if (!response.data.result) {
             sections.push(
-              `--- ${validIds[i]} ---\nNo tracking data available.`
+              `--- ${tracking_ids[i]} ---\nNo tracking data available.`
             );
           } else {
             successCount++;
             sections.push(
-              `--- ${validIds[i]} ---\n${formatStatus(response.data.result, lang)}`
+              `--- ${tracking_ids[i]} ---\n${formatStatus(response.data.result, lang)}`
             );
           }
         }
