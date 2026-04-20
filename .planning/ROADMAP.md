@@ -56,8 +56,8 @@ Plans:
   3. The `smithery.yaml` config schema requires no user-supplied configuration (no API keys, no setup)
 **Plans:** 2 plans
 Plans:
-- [ ] 03-01-PLAN.md — Package server for npm: smithery.yaml, README, package.json fields, shebang, build verification
-- [ ] 03-02-PLAN.md — Publish to npm registry and register on Smithery
+- [x] 03-01-PLAN.md — Package server for npm: smithery.yaml, README, package.json fields, shebang, build verification
+- [x] 03-02-PLAN.md — Publish to npm registry and register on Smithery
 
 ## Progress
 
@@ -68,4 +68,4 @@ Phases execute in numeric order: 1 → 2 → 3
 |-------|----------------|--------|-----------|
 | 1. Foundation | 4/4 | Complete | 2026-04-20 |
 | 2. Batch Tracking | 1/1 | Complete | 2026-04-20 |
-| 3. Smithery Publishing | 0/2 | Not started | - |
+| 3. Smithery Publishing | 2/2 | Complete | 2026-04-20 |

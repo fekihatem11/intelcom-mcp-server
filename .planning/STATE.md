@@ -2,16 +2,16 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-stopped_at: Completed 03-01-PLAN.md — npm packaging and Smithery config complete
-last_updated: "2026-04-20T17:45:35.182Z"
-last_activity: 2026-04-20 -- Phase --phase execution started
+status: complete
+stopped_at: Completed 03-02-PLAN.md — npm publish live; Smithery registration deferred
+last_updated: "2026-04-20T18:30:00.000Z"
+last_activity: 2026-04-20 -- Phase 03 execution complete
 progress:
   total_phases: 3
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 7
-  completed_plans: 6
-  percent: 86
+  completed_plans: 7
+  percent: 100
 ---
 
 # Project State
@@ -25,12 +25,12 @@ See: .planning/PROJECT.md (updated 2026-04-19)
 
 ## Current Position
 
-Phase: --phase (03) — EXECUTING
-Plan: 1 of --name
-Status: Executing Phase --phase
-Last activity: 2026-04-20 -- Phase --phase execution started
+Phase: 03-smithery-publishing — COMPLETE
+Plan: 2 of 2
+Status: All phases complete
+Last activity: 2026-04-20 — Phase 03 execution complete
 
-Progress: [█████████░] 86%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
@@ -54,6 +54,7 @@ Progress: [█████████░] 86%
 
 *Updated after each plan completion*
 | Phase 03-smithery-publishing P01 | 5 min | 2 tasks | 4 files |
+| Phase 03-smithery-publishing P02 | 30 min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -73,6 +74,9 @@ Recent decisions affecting current work:
 - isError only set when ALL packages fail (partial success returns normally)
 - Shebang in src/index.ts passes through tsc NodeNext compilation unchanged — no postbuild patch needed
 - smithery.yaml not in npm files array — Smithery CLI reads it from filesystem during publish, not from tarball
+- Smithery registration deferred — CLI requires paid plan for hosted deployments; web UI requires HTTP transport (stdio not accepted)
+- createSandboxServer factory function exported from src/index.ts for Smithery introspection compatibility
+- Version bumped to 1.0.1 after adding createSandboxServer export post-initial publish
 
 ### Pending Todos
 
@@ -91,8 +95,8 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-04-20T17:45:35.176Z
-Stopped at: Completed 03-01-PLAN.md — npm packaging and Smithery config complete
+Last session: 2026-04-20T18:30:00.000Z
+Stopped at: Completed 03-02-PLAN.md — npm publish live; Smithery registration deferred
 Resume file: None
 
 **Planned Phase:** 03 (smithery-publishing) — 2 plans — 2026-04-20T17:42:17.136Z
