@@ -3,17 +3,25 @@
   "version": "1.0.0",
   "description": "MCP server for Intelcom package tracking — track parcels by tracking number directly from Claude",
   "license": "MIT",
-  "keywords": ["mcp", "intelcom", "tracking", "package", "delivery"],
+  "keywords": [
+    "mcp",
+    "intelcom",
+    "tracking",
+    "package",
+    "delivery"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/artmoskvin/intelcom-mcp-server"
+    "url": "git+https://github.com/artmoskvin/intelcom-mcp-server.git"
   },
   "type": "module",
   "main": "build/index.js",
   "bin": {
-    "intelcom-mcp-server": "./build/index.js"
+    "intelcom-mcp-server": "build/index.js"
   },
-  "files": ["build"],
+  "files": [
+    "build"
+  ],
   "scripts": {
     "build": "tsc",
     "dev": "tsx src/index.ts",
