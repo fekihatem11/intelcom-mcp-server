@@ -12,7 +12,7 @@ Three phases take this project from empty repo to a live MCP server on Smithery.
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Scaffold, API client, core tracking tools with full error handling and bilingual output
+- [x] **Phase 1: Foundation** - Scaffold, API client, core tracking tools with full error handling and bilingual output
 - [ ] **Phase 2: Batch Tracking** - Batch tracking tool with concurrent execution and per-item partial failure handling
 - [ ] **Phase 3: Smithery Publishing** - Package server for Smithery registry and publish as a public MCP server
 
@@ -32,8 +32,8 @@ Decimal phases appear between their surrounding integers in numeric order.
 Plans:
 - [x] 01-01-PLAN.md — Project scaffold, type definitions, tracking ID validator
 - [x] 01-02-PLAN.md — API client with timeout, error classification, Cloudflare handling
-- [ ] 01-03-PLAN.md — Bilingual text formatter (status, history, ETA)
-- [ ] 01-04-PLAN.md — MCP server entrypoint with both tools wired to stdio transport
+- [x] 01-03-PLAN.md — Bilingual text formatter (status, history, ETA)
+- [x] 01-04-PLAN.md — MCP server entrypoint with both tools wired to stdio transport
 
 ### Phase 2: Batch Tracking
 **Goal**: AI assistants can track multiple Intelcom packages in a single call, receiving per-package results concurrently with partial failure handling
@@ -61,6 +61,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/4 | In Progress | - |
+| 1. Foundation | 4/4 | Complete | 2026-04-20 |
 | 2. Batch Tracking | 0/? | Not started | - |
 | 3. Smithery Publishing | 0/? | Not started | - |

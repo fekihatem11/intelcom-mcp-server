@@ -7,18 +7,18 @@
 
 ### Tracking
 
-- [ ] **TRACK-01**: User can get current package status by tracking ID (status label, ETA, driver name, location, delivery flags)
-- [ ] **TRACK-02**: User can get full tracking history for a package (chronological event list with timestamps, locations, status labels)
+- [x] **TRACK-01**: User can get current package status by tracking ID (status label, ETA, driver name, location, delivery flags)
+- [x] **TRACK-02**: User can get full tracking history for a package (chronological event list with timestamps, locations, status labels)
 - [ ] **TRACK-03**: User can track multiple packages in a single call (batch tracking with concurrent execution)
-- [ ] **TRACK-04**: User can choose English or French for tool output
-- [ ] **TRACK-05**: Tracking ID is validated before hitting the API (format check, clear error for invalid IDs)
+- [x] **TRACK-04**: User can choose English or French for tool output
+- [x] **TRACK-05**: Tracking ID is validated before hitting the API (format check, clear error for invalid IDs)
 
 ### Response Quality
 
-- [ ] **RESP-01**: Tool responses are human-readable plain text, not raw JSON
-- [ ] **RESP-02**: ETAs are shown in relative and absolute terms
-- [ ] **RESP-03**: Unknown status codes are handled gracefully with fallback to raw label
-- [ ] **RESP-04**: Empty `last_status` (new shipments) is handled without errors
+- [x] **RESP-01**: Tool responses are human-readable plain text, not raw JSON
+- [x] **RESP-02**: ETAs are shown in relative and absolute terms
+- [x] **RESP-03**: Unknown status codes are handled gracefully with fallback to raw label
+- [x] **RESP-04**: Empty `last_status` (new shipments) is handled without errors
 
 ### Error Handling
 
@@ -29,9 +29,9 @@
 
 ### Infrastructure
 
-- [ ] **INFRA-01**: MCP server uses stdio transport
-- [ ] **INFRA-02**: No stdout logging (all logging to stderr only)
-- [ ] **INFRA-03**: Tool descriptions are optimized for LLM consumption
+- [x] **INFRA-01**: MCP server uses stdio transport
+- [x] **INFRA-02**: No stdout logging (all logging to stderr only)
+- [x] **INFRA-03**: Tool descriptions are optimized for LLM consumption
 
 ### Publishing
 
@@ -61,22 +61,22 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TRACK-01 | Phase 1 | Pending |
-| TRACK-02 | Phase 1 | Pending |
+| TRACK-01 | Phase 1 | Complete |
+| TRACK-02 | Phase 1 | Complete |
 | TRACK-03 | Phase 2 | Pending |
-| TRACK-04 | Phase 1 | Pending |
-| TRACK-05 | Phase 1 | Pending |
-| RESP-01 | Phase 1 | Pending |
-| RESP-02 | Phase 1 | Pending |
-| RESP-03 | Phase 1 | Pending |
-| RESP-04 | Phase 1 | Pending |
+| TRACK-04 | Phase 1 | Complete |
+| TRACK-05 | Phase 1 | Complete |
+| RESP-01 | Phase 1 | Complete |
+| RESP-02 | Phase 1 | Complete |
+| RESP-03 | Phase 1 | Complete |
+| RESP-04 | Phase 1 | Complete |
 | ERR-01 | Phase 1 | Complete |
 | ERR-02 | Phase 1 | Complete |
 | ERR-03 | Phase 1 | Complete |
 | ERR-04 | Phase 1 | Complete |
-| INFRA-01 | Phase 1 | Pending |
-| INFRA-02 | Phase 1 | Pending |
-| INFRA-03 | Phase 1 | Pending |
+| INFRA-01 | Phase 1 | Complete |
+| INFRA-02 | Phase 1 | Complete |
+| INFRA-03 | Phase 1 | Complete |
 | PUB-01 | Phase 3 | Pending |
 | PUB-02 | Phase 3 | Pending |
 | PUB-03 | Phase 3 | Pending |
