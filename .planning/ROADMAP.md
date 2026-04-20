@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans:** 4 plans
 Plans:
 - [x] 01-01-PLAN.md — Project scaffold, type definitions, tracking ID validator
-- [ ] 01-02-PLAN.md — API client with timeout, error classification, Cloudflare handling
+- [x] 01-02-PLAN.md — API client with timeout, error classification, Cloudflare handling
 - [ ] 01-03-PLAN.md — Bilingual text formatter (status, history, ETA)
 - [ ] 01-04-PLAN.md — MCP server entrypoint with both tools wired to stdio transport
 
@@ -61,6 +61,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 1/4 | In Progress | - |
+| 1. Foundation | 2/4 | In Progress | - |
 | 2. Batch Tracking | 0/? | Not started | - |
 | 3. Smithery Publishing | 0/? | Not started | - |
