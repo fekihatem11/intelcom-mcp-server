@@ -1,6 +1,6 @@
 {
   "name": "intelcom-mcp-server",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "MCP server for Intelcom package tracking — track parcels by tracking number directly from Claude",
   "license": "MIT",
   "keywords": [
@@ -12,7 +12,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/artmoskvin/intelcom-mcp-server.git"
+    "url": "git+https://github.com/fekihatem11/intelcom-mcp-server.git"
+  },
+  "homepage": "https://github.com/fekihatem11/intelcom-mcp-server#readme",
+  "bugs": {
+    "url": "https://github.com/fekihatem11/intelcom-mcp-server/issues"
   },
   "type": "module",
   "main": "build/index.js",
