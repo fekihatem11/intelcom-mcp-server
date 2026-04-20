@@ -1,13 +1,10 @@
 # Intelcom MCP Server
 
-Track Intelcom packages directly from Claude Desktop.
+Track Intelcom packages directly from any AI assistant that supports MCP (Model Context Protocol).
 
 ## Install
 
-Add to your Claude Desktop config file:
-
-- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+Add to your MCP client config:
 
 ```json
 {
@@ -20,11 +17,20 @@ Add to your Claude Desktop config file:
 }
 ```
 
-Restart Claude Desktop.
+**Config file locations:**
+
+| Client | Path |
+|--------|------|
+| Claude Desktop (macOS) | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Claude Desktop (Windows) | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Cursor | Settings > MCP Servers |
+| Windsurf | `~/.windsurf/mcp.json` |
+
+Restart your client after adding the config.
 
 ## Usage
 
-Ask Claude:
+Ask your AI assistant:
 
 - "Where is my package CRIN25122616208825?"
 - "Show me the full tracking history for CRIN25010112345678"
