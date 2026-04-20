@@ -146,6 +146,102 @@ server.registerTool(
   }
 );
 
+server.registerTool(
+  "track_packages",
+  {
+    description:
+      "Track multiple Intelcom packages in a single call. Returns the current delivery status for each tracking number, fetched concurrently. Use this when the user provides multiple tracking numbers or wants to check several packages at once.",
+    inputSchema: {
+      tracking_ids: z
+        .array(z.string())
+        .min(1)
+        .max(20)
+        .describe(
+          "Array of Intelcom tracking numbers (e.g. ['CRIN25122616208825', 'CRIN25010112345678'])"
+        ),
+      lang: z
+        .enum(["en", "fr"])
+        .default("en")
+        .describe("Response language: 'en' for English, 'fr' for French"),
+    },
+  },
+  async ({ tracking_ids, lang }) => {
+    try {
+      const sections: string[] = [];
+      const validIds: string[] = [];
+
+      // Validate all IDs first
+      for (const id of tracking_ids) {
+        const validation = validateTrackingId(id);
+        if (!validation.valid) {
+          sections.push(`--- ${id} ---\nInvalid tracking ID: ${validation.error}`);
+        } else {
+          validIds.push(id);
+        }
+      }
+
+      // If zero valid IDs remain, return early with all error sections
+      if (validIds.length === 0) {
+        return {
+          content: [{ type: "text" as const, text: sections.join("\n\n") }],
+          isError: true,
+        };
+      }
+
+      // Fetch concurrently
+      const results = await Promise.allSettled(
+        validIds.map((id) => fetchTracking(id.trim().toUpperCase()))
+      );
+
+      // Process results
+      let successCount = 0;
+      results.forEach((result, i) => {
+        if (result.status === "rejected") {
+          const message =
+            result.reason instanceof Error
+              ? result.reason.message
+              : String(result.reason);
+          sections.push(`--- ${validIds[i]} ---\n${message}`);
+        } else {
+          const response = result.value;
+          if (!response.success || response.data.code === "not_found") {
+            sections.push(
+              `--- ${validIds[i]} ---\nPackage not found. Please verify the tracking number.`
+            );
+          } else if (!response.data.result) {
+            sections.push(
+              `--- ${validIds[i]} ---\nNo tracking data available.`
+            );
+          } else {
+            successCount++;
+            sections.push(
+              `--- ${validIds[i]} ---\n${formatStatus(response.data.result, lang)}`
+            );
+          }
+        }
+      });
+
+      // Return with isError only when ALL packages failed
+      const hasAnySuccess = successCount > 0;
+      if (!hasAnySuccess) {
+        return {
+          content: [{ type: "text" as const, text: sections.join("\n\n") }],
+          isError: true,
+        };
+      }
+      return {
+        content: [{ type: "text" as const, text: sections.join("\n\n") }],
+      };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      return {
+        content: [{ type: "text" as const, text: message }],
+        isError: true,
+      };
+    }
+  }
+);
+
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
